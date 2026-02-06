@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="mn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Захидал</title>
+    <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&display=swap" rel="stylesheet">
+    <style>
+        body, html {
+            margin: 0;
+            padding: 0;
+            height: 100%;
+            font-family: 'Great Vibes', cursive;
+            background: linear-gradient(180deg, #ffafbd 0%, #ffc3a0 100%);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+        }
+
+        /* Асуулт гарч ирэх хэсэг */
+        #overlay {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(255, 255, 255, 0.9);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            z-index: 100;
+            text-align: center;
+        }
+
+        .question-box h2 {
+            font-size: 2.5rem;
+            color: #ff4d6d;
+            margin-bottom: 20px;
+        }
+
+        .btn {
+            padding: 10px 30px;
+            font-size: 1.5rem;
+            border: none;
+            border-radius: 25px;
+            cursor: pointer;
+            margin: 10px;
+            transition: 0.3s;
+            font-family: sans-serif;
+        }
+
+        .btn-yes { background-color: #ff4d6d; color: white; }
+        .btn-no { background-color: #ddd; color: #555; }
+
+        /* Үндсэн захидал */
+        #letter-content {
+            display: none;
+            width: 90%;
+            max-width: 500px;
+            background: white;
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            position: relative;
+            z-index: 10;
+            max-height: 80vh;
+            overflow-y: auto;
+        }
+
+        .text-body {
+            font-size: 1.6rem;
+            line-height: 1.6;
+            color: #444;
+        }
+
+        /* Зүрхний хөдөлгөөн */
+        .heart {
+            position: absolute;
+            color: #ff4d6d;
+            font-size: 20px;
+            user-select: none;
+            animation: float 4s linear infinite;
+            z-index: 1;
+        }
+
+        @keyframes float {
+            0% { transform: translateY(100vh) rotate(0deg); opacity: 1; }
+            100% { transform: translateY(-10vh) rotate(360deg); opacity: 0; }
+        }
+    </style>
+</head>
+<body>
+
+    <div id="overlay">
+        <div class="question-box">
+            <h2>Чамд захидал ирсэн байна. Үзэх үү? 💌</h2>
+            <button class="btn btn-yes" onclick="showLetter()">Yes</button>
+            <button class="btn btn-no" onclick="wrongChoice()">No</button>
+        </div>
+    </div>
+
+    <div id="letter-content">
+        <div class="text-body">
+            <h2 style="text-align: center; color: #ff4d6d;">Сака -д</h2>
+            <p>Ээе Сака нус минь. Хичээлээ сайн хий. Дүүгээ сайн ав. Баастай онжигийг нь сайн угаа. Хаха Уранцэцэг аниа чинь чамд ийм захиа явуул гэж надад хэлсэн юм. </p>
+            <p>За тэгээд идэж уугаад унтаж хэвтээд байлгүй наад том оонзоо хөдөлгө...</p>
+        </div>
+    </div>
+
+    <script>
+        function showLetter() {
+            document.getElementById('overlay').style.display = 'none';
+            document.getElementById('letter-content').style.display = 'block';
+            setInterval(createHeart, 300); // Зүрхнүүд гарч эхэлнэ
+        }
+
+        function wrongChoice() {
+            alert("Дахин сонгоно уу? 😊");
+        }
+
+        function createHeart() {
+            const heart = document.createElement('div');
+            heart.classList.add('heart');
+            heart.innerHTML = '❤️';
+            heart.style.left = Math.random() * 100 + 'vw';
+            heart.style.animationDuration = Math.random() * 2 + 3 + 's';
+            document.body.appendChild(heart);
+            
+            setTimeout(() => {
+                heart.remove();
+            }, 5000);
+        }
+    </script>
+</body>
+</html>
